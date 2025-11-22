@@ -1,0 +1,149 @@
+######################################
+#         ORGANISATIONS TESTS        #
+######################################
+
+### Create Organisation
+POST http://localhost:5000/organisations
+Content-Type: application/json
+
+{
+  "name": "GOOGLE"
+}
+
+### Get Organisations List
+GET http://localhost:5000/
+
+
+
+######################################
+#              USERS TESTS           #
+######################################
+
+### Create User (ADMIN / HR / Employee) 
+# request body MUST include: organisationId, email, password, name, role
+POST http://localhost:5000/users
+Content-Type: application/json
+
+{
+  "organisationId": 1,
+  "email": "admin@gmail.com",
+  "password": "Admin@123",
+  "name": "Admin User",
+  "role": "admin"
+}
+
+### Get Users List
+GET http://localhost:5000/userlist
+
+
+
+######################################
+#             LOGIN TEST             #
+######################################
+
+### Login User
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@gmail.com",
+  "password": "Admin@123"
+}
+
+
+
+######################################
+#            EMPLOYEES TEST          #
+######################################
+
+# NOTE: Login first → copy JWT token → paste below
+# Replace <TOKEN> with the actual token from login
+
+### Create Employee
+POST http://localhost:5000/employees
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "first_name": "John",
+  "last_name": "Doe",
+  "email": "john@gmail.com",
+  "phone": "9876543210",
+  "position": "Software Engineer"
+}
+
+### Get Employees List
+GET http://localhost:5000/employees
+Authorization: Bearer <TOKEN>
+
+### Update Employee
+PUT http://localhost:5000/employees/1
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "first_name": "John",
+  "last_name": "Doe",
+  "email": "john.doe@gmail.com",
+  "phone": "9876543210",
+  "position": "Senior Developer"
+}
+
+### Delete Employee
+DELETE http://localhost:5000/employees/1
+Authorization: Bearer <TOKEN>
+
+
+
+######################################
+#              TEAMS TESTS           #
+######################################
+
+### Create Team
+POST http://localhost:5000/teams
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "team_name": "Development"
+}
+
+### Get Teams List
+GET http://localhost:5000/teams
+Authorization: Bearer <TOKEN>
+
+
+
+######################################
+#   ASSIGN / REMOVE EMPLOYEE TEAMS   #
+######################################
+
+### Assign Employee to a Team
+POST http://localhost:5000/teams/1/assign
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "employeeId": 2
+}
+
+### Remove Employee from a Team
+POST http://localhost:5000/teams/1/remove
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "employeeId": 2
+}
+
+
+
+######################################
+#            (OPTIONAL) LOGS         #
+######################################
+
+# Only ADMIN is allowed
+
+### Get Logs List
+GET http://localhost:5000/logs
+Authorization: Bearer <TOKEN>
